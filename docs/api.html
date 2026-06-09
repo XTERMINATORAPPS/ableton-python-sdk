@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference — Ableton Extensions Python SDK</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle">
+<header class="topbar">
+  <label for="nav-toggle" class="menu-btn">☰</label>
+  <a class="brand" href="index.html">Ableton Extensions <span>Python&nbsp;SDK</span></a>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="brand" href="index.html">Ableton Extensions <span>Python&nbsp;SDK</span></a>
+    <h4>Start</h4>
+    <a href="index.html">Overview</a>
+    <a href="install.html">Install</a>
+    <a href="quickstart.html">Quickstart</a>
+    <h4>Build</h4>
+    <a href="guide.html">Building extensions</a>
+    <a href="ship.html">Shipping a .ablx</a>
+    <h4>Reference</h4>
+    <a class="active" href="api.html">API reference</a>
+    <a href="limits.html">Honest limits</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+  </nav>
+
+  <main class="content">
+    <h1>API reference</h1>
+    <p class="lede">The whole SDK surface — 123 methods — wrapped as Pythonic objects. Properties are reads
+      (and writes where shown); methods perform actions.</p>
+
+    <h2>Entry points</h2>
+    <table>
+      <tr><th>Symbol</th><th>Description</th></tr>
+      <tr><td><code>connect(url?) → Application</code></td><td>Scripting: connect to the Bridge, return the root.</td></tr>
+      <tr><td><code>Extension(name, author?, version?)</code></td><td>An extension with menu actions/commands. Call <code>.run()</code>.</td></tr>
+    </table>
+
+    <h3>Extension</h3>
+    <table>
+      <tr><th>Member</th><th>Description</th></tr>
+      <tr><td><code>@app.context_menu(scope, title)</code></td><td>Add a right-click action; handler gets the typed object.</td></tr>
+      <tr><td><code>@app.command(id)</code></td><td>Register a command by id.</td></tr>
+      <tr><td><code>@app.on_selection(scope)</code></td><td>Act on the current arrangement / clip-slot selection.</td></tr>
+      <tr><td><code>app.song / ui / resources / environment</code></td><td>Service accessors.</td></tr>
+      <tr><td><code>app.transaction()</code></td><td>Context manager → one undo step.</td></tr>
+      <tr><td><code>app.execute_command(id, *args)</code></td><td>Fire a registered command programmatically.</td></tr>
+      <tr><td><code>app.run()</code></td><td>Connect, register everything, handle events until stopped.</td></tr>
+    </table>
+
+    <h2>Application / Song</h2>
+    <table>
+      <tr><th>Member</th><th>Description</th></tr>
+      <tr><td><code>app.song</code></td><td>The <code>Song</code>.</td></tr>
+      <tr><td><code>song.tracks / return_tracks / main_track</code></td><td>Track collections.</td></tr>
+      <tr><td><code>song.scenes / cue_points</code></td><td>Scenes and arrangement cue points.</td></tr>
+      <tr><td><code>song.tempo</code> <em>(read/write)</em></td><td>BPM.</td></tr>
+      <tr><td><code>song.grid_quantization / grid_is_triplet</code></td><td>Editing grid.</td></tr>
+      <tr><td><code>song.root_note / scale_name / scale_mode / scale_intervals</code></td><td>Current scale.</td></tr>
+      <tr><td><code>song.create_midi_track() / create_audio_track()</code></td><td>Add tracks.</td></tr>
+      <tr><td><code>song.create_scene(i) / create_cue_point(time)</code></td><td>Add scene / cue point.</td></tr>
+      <tr><td><code>song.delete_track / delete_scene / delete_cue_point(obj)</code></td><td>Remove.</td></tr>
+      <tr><td><code>song.duplicate_track / duplicate_scene(obj)</code></td><td>Duplicate.</td></tr>
+    </table>
+
+    <h2>Track · MidiTrack · AudioTrack</h2>
+    <table>
+      <tr><th>Member</th><th>Description</th></tr>
+      <tr><td><code>name</code> <em>(r/w)</em>, <code>mute</code>, <code>solo</code>, <code>arm</code> <em>(r/w)</em></td><td>Track state.</td></tr>
+      <tr><td><code>muted_via_solo</code>, <code>group_track</code></td><td>Read-only state.</td></tr>
+      <tr><td><code>clip_slots / take_lanes / arrangement_clips / devices</code></td><td>Contents.</td></tr>
+      <tr><td><code>mixer</code></td><td><code>TrackMixer</code> (volume, panning, sends).</td></tr>
+      <tr><td><code>insert_device(name, i)</code>, <code>delete_device(d)</code>, <code>duplicate_device(d)</code></td><td>Devices.</td></tr>
+      <tr><td><code>create_take_lane()</code></td><td>New take lane.</td></tr>
+      <tr><td><code>delete_clip(c)</code>, <code>clear_clips_in_range(a, b)</code></td><td>Arrangement clips.</td></tr>
+      <tr><td><code>MidiTrack.create_midi_clip(start, dur)</code></td><td>New arrangement MIDI clip.</td></tr>
+      <tr><td><code>AudioTrack.create_audio_clip(path, start, dur?, …)</code></td><td>New arrangement audio clip.</td></tr>
+    </table>
+
+    <h2>Clip · MidiClip · AudioClip</h2>
+    <table>
+      <tr><th>Member</th><th>Description</th></tr>
+      <tr><td><code>name</code> <em>(r/w)</em>, <code>looping</code> <em>(r/w)</em>, <code>color</code> <em>(r/w)</em>, <code>muted</code> <em>(r/w)</em></td><td>Clip state.</td></tr>
+      <tr><td><code>start_time / end_time / duration / start_marker / end_marker / loop_start / loop_end</code></td><td>Timing (read-only).</td></tr>
+      <tr><td><code>MidiClip.notes</code> <em>(r/w)</em></td><td>List of <code>NoteDescription</code>.</td></tr>
+      <tr><td><code>AudioClip.file_path</code></td><td>Source file.</td></tr>
+      <tr><td><code>AudioClip.warping</code> <em>(r/w)</em>, <code>warp_mode</code> <em>(r/w)</em>, <code>warp_markers</code></td><td>Warp settings.</td></tr>
+    </table>
+
+    <h3>NoteDescription</h3>
+    <p><code>pitch</code>, <code>start_time</code>, <code>duration</code> (required) · <code>velocity</code>,
+      <code>muted</code>, <code>probability</code>, <code>velocity_deviation</code>, <code>release_velocity</code>,
+      <code>selected</code> (optional).</p>
+
+    <h2>ClipSlot · TakeLane · Scene · CuePoint</h2>
+    <table>
+      <tr><th>Member</th><th>Description</th></tr>
+      <tr><td><code>ClipSlot.clip</code>, <code>create_midi_clip(len)</code>, <code>create_audio_clip(path,…)</code>, <code>delete_clip()</code></td><td>Session slot.</td></tr>
+      <tr><td><code>TakeLane.name</code> <em>(r/w)</em>, <code>clips</code>, <code>create_midi_clip(s,d)</code>, <code>create_audio_clip(path,s,…)</code></td><td>Comp take lane.</td></tr>
+      <tr><td><code>Scene.name</code> <em>(r/w)</em>, <code>tempo</code>, <code>signature_numerator/denominator</code></td><td>Scene.</td></tr>
+      <tr><td><code>CuePoint.time</code>, <code>name</code> <em>(r/w)</em></td><td>Arrangement locator.</td></tr>
+    </table>
+
+    <h2>Devices &amp; parameters</h2>
+    <table>
+      <tr><th>Member</th><th>Description</th></tr>
+      <tr><td><code>Device.name</code>, <code>parameters</code></td><td>A device.</td></tr>
+      <tr><td><code>DeviceParameter.name / min / max / is_quantized / default_value / value_items</code></td><td>Param metadata.</td></tr>
+      <tr><td><code>DeviceParameter.value</code> <em>(r/w)</em>, <code>get_value() / set_value(v)</code></td><td>Internal value.</td></tr>
+      <tr><td><code>Simpler.sample</code>, <code>replace_sample(path)</code></td><td>Simpler.</td></tr>
+      <tr><td><code>RackDevice.chains</code>, <code>insert_chain(i)</code></td><td>Audio Effect / Instrument Rack.</td></tr>
+      <tr><td><code>DrumRack.chains</code> → <code>DrumChain.receiving_note</code> <em>(r/w)</em></td><td>Drum Rack.</td></tr>
+      <tr><td><code>Chain.devices / mixer</code>, <code>insert_device / delete_device / duplicate_device</code></td><td>A chain.</td></tr>
+      <tr><td><code>TrackMixer / ChainMixer.volume / panning / sends</code></td><td>Mixer params.</td></tr>
+    </table>
+
+    <h2>Navigation &amp; services</h2>
+    <table>
+      <tr><th>Member</th><th>Description</th></tr>
+      <tr><td><code>obj.parent</code></td><td>Canonical parent of any object (clip → track, device → chain…).</td></tr>
+      <tr><td><code>ui.prompt(label, default="") → str | None</code></td><td>Text-input dialog (no HTML). None if cancelled.</td></tr>
+      <tr><td><code>ui.confirm(message) → bool</code></td><td>Yes/no dialog (no HTML).</td></tr>
+      <tr><td><code>ui.choose(label, options) → str | None</code></td><td>Dropdown dialog (no HTML). None if cancelled.</td></tr>
+      <tr><td><code>ui.modal(html, w, h) → str</code></td><td>Custom webview dialog; <code>send(v)</code> is injected for you.</td></tr>
+      <tr><td><code>ui.progress(text, fn)</code></td><td>Progress bar around <code>fn(update, abort)</code>.</td></tr>
+      <tr><td><code>resources.import_into_project(path) → str</code></td><td>Copy a file into the Set.</td></tr>
+      <tr><td><code>resources.render_pre_fx_audio(track, start, end) → str</code></td><td>Render a range to WAV.</td></tr>
+      <tr><td><code>environment.storage_directory / temp_directory / language</code></td><td>Host paths &amp; locale.</td></tr>
+    </table>
+
+    <h2>Errors</h2>
+    <p>All raise from <code>AbletonError</code>: <code>DeletedObjectError</code> (stale/invalid handle),
+      <code>WrongTypeError</code>, <code>InvalidArgumentError</code>, <code>BridgeTimeoutError</code>,
+      <code>BridgeConnectionError</code>.</p>
+
+    <div class="pager">
+      <a href="ship.html"><small>Previous</small>← Shipping a .ablx</a>
+      <a class="next" href="limits.html"><small>Next</small>Honest limits →</a>
+    </div>
+    <div class="foot">Ableton Extensions Python SDK · MIT · <a href="https://github.com/XTERMINATORAPPS/ableton-python-sdk">GitHub</a></div>
+  </main>
+</div>
+</body>
+</html>

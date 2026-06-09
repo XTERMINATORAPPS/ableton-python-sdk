@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Node
+node_modules/
+*.log
+
+# Generated bundles (regenerate with: cd bridge-app && npx tsx build-pyodide-pkg.ts / build-embedded.ts)
+python/ableton_extensions/_bridge/*.js
+python/ableton_extensions/_pyodide/*.js
+python/ableton_extensions/_pyodide/*.mjs
+python/ableton_extensions/_pyodide/pyodide/
+bridge-app/src/
+
+# Local / not redistributed
+.env
+.pypirc
+vendor/
+*.ablx
+.vscode/

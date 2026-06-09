@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building extensions — Ableton Extensions Python SDK</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle">
+<header class="topbar">
+  <label for="nav-toggle" class="menu-btn">☰</label>
+  <a class="brand" href="index.html">Ableton Extensions <span>Python&nbsp;SDK</span></a>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="brand" href="index.html">Ableton Extensions <span>Python&nbsp;SDK</span></a>
+    <h4>Start</h4>
+    <a href="index.html">Overview</a>
+    <a href="install.html">Install</a>
+    <a href="quickstart.html">Quickstart</a>
+    <h4>Build</h4>
+    <a class="active" href="guide.html">Building extensions</a>
+    <a href="ship.html">Shipping a .ablx</a>
+    <h4>Reference</h4>
+    <a href="api.html">API reference</a>
+    <a href="limits.html">Honest limits</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+  </nav>
+
+  <main class="content">
+    <h1>Building extensions</h1>
+    <p class="lede">Everything you can do from an <code>Extension</code>: menu actions, the object model,
+      transactions, and UI.</p>
+
+    <h2>The Extension object</h2>
+    <pre><code>app = <span class="tok-f">Extension</span>(<span class="tok-s">"My Tool"</span>, author=<span class="tok-s">"you"</span>, version=<span class="tok-s">"0.1.0"</span>)
+<span class="tok-c"># ...register handlers...</span>
+app.<span class="tok-f">run</span>()   <span class="tok-c"># connect, register everything, and stay alive handling events</span></code></pre>
+    <p>It also exposes services: <code>app.song</code>, <code>app.ui</code>, <code>app.resources</code>,
+      <code>app.environment</code>.</p>
+
+    <h2>Context-menu actions</h2>
+    <p>Register a function against a <em>scope</em> — the type of object the user right-clicked. Your
+      function receives the resolved, typed object.</p>
+    <pre><code><span class="tok-f">@app.context_menu</span>(<span class="tok-s">"MidiClip"</span>, <span class="tok-s">"Quantize to scale"</span>)
+<span class="tok-k">def</span> <span class="tok-f">quantize</span>(clip: MidiClip):
+    ...</code></pre>
+    <p>Available scopes: <code>MidiClip</code>, <code>AudioClip</code>, <code>MidiTrack</code>,
+      <code>AudioTrack</code>, <code>ClipSlot</code>, <code>Scene</code>, <code>Simpler</code>,
+      <code>Sample</code>, <code>DrumRack</code>.</p>
+
+    <figure class="shot">
+      <img src="assets/images/context-menu-multi.png" alt="context-menu-multi">
+      <figcaption>Multiple actions on one scope.</figcaption>
+    </figure>
+
+    <h2>Commands &amp; selection</h2>
+    <pre><code><span class="tok-f">@app.command</span>(<span class="tok-s">"do_thing"</span>)            <span class="tok-c"># invocable by id</span>
+<span class="tok-k">def</span> <span class="tok-f">do_thing</span>(): ...
+
+<span class="tok-f">@app.on_selection</span>(<span class="tok-s">"ArrangementSelection"</span>)   <span class="tok-c"># acts on the current arrangement selection</span>
+<span class="tok-k">def</span> <span class="tok-f">on_sel</span>(selection): ...</code></pre>
+
+    <h2>The object model</h2>
+    <p>Everything is a Pythonic wrapper. Properties map to reads; setters write; methods do actions.</p>
+    <pre><code>track = app.song.tracks[<span class="tok-s">0</span>]
+track.name = <span class="tok-s">"Drums"</span>
+clip = track.arrangement_clips[<span class="tok-s">0</span>]
+clip.looping = <span class="tok-k">True</span>
+clip.color = <span class="tok-s">0xFF8800</span>
+
+device = track.<span class="tok-f">insert_device</span>(<span class="tok-s">"Reverb"</span>, <span class="tok-s">0</span>)
+device.parameters[<span class="tok-s">1</span>].value = <span class="tok-s">0.5</span>
+
+parent = clip.parent     <span class="tok-c"># navigate up: clip → track</span></code></pre>
+    <p>See the full <a href="api.html">API reference</a>.</p>
+
+    <h2>Transactions = one undo step</h2>
+    <p>Wrap several mutations so Live records them as a <strong>single</strong> undo.</p>
+    <pre><code><span class="tok-k">with</span> app.<span class="tok-f">transaction</span>():
+    c1 = track.<span class="tok-f">create_midi_clip</span>(<span class="tok-s">0</span>, <span class="tok-s">4</span>)
+    c2 = track.<span class="tok-f">create_midi_clip</span>(<span class="tok-s">4</span>, <span class="tok-s">4</span>)
+    c3 = track.<span class="tok-f">create_midi_clip</span>(<span class="tok-s">8</span>, <span class="tok-s">4</span>)
+<span class="tok-c"># Ctrl+Z removes all three at once</span></code></pre>
+    <div class="note"><strong>Read outside, write inside.</strong> Do your reads first, then put the writes in the
+      transaction block — reads inside a transaction aren't guaranteed.</div>
+
+    <h2>Dialogs</h2>
+    <p>For the common cases, ask for input in pure Python &mdash; <strong>no HTML, no JavaScript</strong>:</p>
+    <pre><code>name = app.ui.<span class="tok-f">prompt</span>(<span class="tok-s">"Clip name"</span>, default=clip.name)   <span class="tok-c"># text input; None if cancelled</span>
+<span class="tok-k">if</span> app.ui.<span class="tok-f">confirm</span>(<span class="tok-s">"Delete all clips?"</span>): ...               <span class="tok-c"># yes / no -> bool</span>
+scale = app.ui.<span class="tok-f">choose</span>(<span class="tok-s">"Scale"</span>, [<span class="tok-s">"Major"</span>, <span class="tok-s">"Minor"</span>, <span class="tok-s">"Dorian"</span>])  <span class="tok-c"># dropdown</span></code></pre>
+
+    <figure class="shot">
+      <img src="assets/images/modal.png" alt="dialog">
+      <figcaption>A dialog, rendered by Live &mdash; built from one line of Python.</figcaption>
+    </figure>
+
+    <h3>Custom dialogs</h3>
+    <p>Need a bespoke UI? Live renders dialogs as HTML webviews (same as Ableton's own SDK). Pass raw
+      HTML to <code>app.ui.modal(html, w, h)</code> &mdash; a <code>send(value)</code> function is
+      <strong>injected for you</strong>, so your markup just calls <code>send(...)</code> to close and
+      return a value. No <code>postMessage</code> plumbing.</p>
+
+    <h2>Progress dialogs</h2>
+    <p>Show a progress bar for long work; the callback gets an <code>update</code> function and a cancel signal.</p>
+    <pre><code><span class="tok-k">def</span> <span class="tok-f">work</span>(update, abort):
+    <span class="tok-k">for</span> i <span class="tok-k">in</span> <span class="tok-f">range</span>(<span class="tok-s">5</span>):
+        <span class="tok-k">if</span> abort.<span class="tok-f">is_set</span>(): <span class="tok-k">break</span>
+        update(<span class="tok-s">f"Step {i+1}/5"</span>, (i+<span class="tok-s">1</span>)*<span class="tok-s">20</span>)
+        ...
+app.ui.<span class="tok-f">progress</span>(<span class="tok-s">"Working…"</span>, work)</code></pre>
+
+    <figure class="shot"> 
+      <img src="assets/images/progress.png" alt="progress">
+      <figcaption>A native progress dialog driven from Python.</figcaption>
+    </figure>
+
+    <h2>Resources: audio in &amp; out</h2>
+    <pre><code>path = app.resources.<span class="tok-f">import_into_project</span>(<span class="tok-s">"/tmp/loop.wav"</span>)   <span class="tok-c"># copy a file into the Set</span>
+clip = audio_track.<span class="tok-f">create_audio_clip</span>(path, <span class="tok-s">0.0</span>)
+
+wav  = app.resources.<span class="tok-f">render_pre_fx_audio</span>(audio_track, <span class="tok-s">0.0</span>, <span class="tok-s">4.0</span>)  <span class="tok-c"># render a range to WAV</span></code></pre>
+
+    <div class="pager">
+      <a href="quickstart.html"><small>Previous</small>← Quickstart</a>
+      <a class="next" href="ship.html"><small>Next</small>Shipping a .ablx →</a>
+    </div>
+    <div class="foot">Ableton Extensions Python SDK · MIT · <a href="https://github.com/XTERMINATORAPPS/ableton-python-sdk">GitHub</a></div>
+  </main>
+</div>
+</body>
+</html>

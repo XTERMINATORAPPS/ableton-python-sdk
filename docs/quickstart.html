@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart — Ableton Extensions Python SDK</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle">
+<header class="topbar">
+  <label for="nav-toggle" class="menu-btn">☰</label>
+  <a class="brand" href="index.html">Ableton Extensions <span>Python&nbsp;SDK</span></a>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="brand" href="index.html">Ableton Extensions <span>Python&nbsp;SDK</span></a>
+    <h4>Start</h4>
+    <a href="index.html">Overview</a>
+    <a href="install.html">Install</a>
+    <a class="active" href="quickstart.html">Quickstart</a>
+    <h4>Build</h4>
+    <a href="guide.html">Building extensions</a>
+    <a href="ship.html">Shipping a .ablx</a>
+    <h4>Reference</h4>
+    <a href="api.html">API reference</a>
+    <a href="limits.html">Honest limits</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+  </nav>
+
+  <main class="content">
+    <h1>Quickstart</h1>
+    <p class="lede">Two flavors: <strong>scripting</strong> (one-shot reads/writes) and an
+      <strong>extension</strong> (lives in Live's right-click menus). Make sure Live is open with the
+      <a href="install.html">Bridge installed</a> first.</p>
+
+    <h2>Scripting: read &amp; write the Set</h2>
+    <p>Connect, do something, done. Great for batch jobs and experiments.</p>
+    <pre><code><span class="tok-k">from</span> ableton_extensions <span class="tok-k">import</span> connect
+
+app = <span class="tok-f">connect</span>()
+song = app.song
+
+<span class="tok-f">print</span>(<span class="tok-s">"Tempo:"</span>, song.tempo)
+<span class="tok-f">print</span>(<span class="tok-s">"Tracks:"</span>, [t.name <span class="tok-k">for</span> t <span class="tok-k">in</span> song.tracks])
+
+<span class="tok-c"># write a 4-note MIDI clip on the first MIDI track</span>
+<span class="tok-k">from</span> ableton_extensions <span class="tok-k">import</span> MidiTrack, NoteDescription
+track = <span class="tok-f">next</span>(t <span class="tok-k">for</span> t <span class="tok-k">in</span> song.tracks <span class="tok-k">if</span> <span class="tok-f">isinstance</span>(t, MidiTrack))
+clip = track.<span class="tok-f">create_midi_clip</span>(<span class="tok-s">0.0</span>, <span class="tok-s">4.0</span>)
+clip.name = <span class="tok-s">"Made in Python"</span>
+clip.notes = [<span class="tok-f">NoteDescription</span>(pitch=<span class="tok-s">60</span>+i, start_time=i, duration=<span class="tok-s">0.5</span>, velocity=<span class="tok-s">100</span>) <span class="tok-k">for</span> i <span class="tok-k">in</span> <span class="tok-f">range</span>(<span class="tok-s">4</span>)]
+
+app.<span class="tok-f">close</span>()</code></pre>
+
+    <p>Run it: <code>python my_script.py</code>. Switch Live to Arrangement view (Tab) and you'll see the clip.</p>
+
+    <figure class="shot">
+      <img src="assets/images/made-in-python.png" alt="made-in-python">
+      <figcaption>A clip created entirely from Python.</figcaption>
+    </figure>
+
+    <h2>An extension: add a right-click action</h2>
+    <p>This is the real point of the SDK. Save as <code>my_ext.py</code>:</p>
+    <pre><code><span class="tok-k">import</span> random
+<span class="tok-k">from</span> ableton_extensions <span class="tok-k">import</span> Extension, MidiClip
+
+app = <span class="tok-f">Extension</span>(<span class="tok-s">"My Tool"</span>, author=<span class="tok-s">"you"</span>, version=<span class="tok-s">"0.1.0"</span>)
+
+<span class="tok-f">@app.context_menu</span>(<span class="tok-s">"MidiClip"</span>, <span class="tok-s">"Humanizer"</span>)
+<span class="tok-k">def</span> <span class="tok-f">humanize</span>(clip: MidiClip):
+    notes = clip.notes
+    <span class="tok-k">for</span> n <span class="tok-k">in</span> notes:
+        n.velocity = <span class="tok-f">max</span>(<span class="tok-s">1</span>, <span class="tok-f">min</span>(<span class="tok-s">127</span>, n.velocity + random.<span class="tok-f">randint</span>(-<span class="tok-s">12</span>, <span class="tok-s">12</span>)))
+    clip.notes = notes
+    <span class="tok-f">print</span>(<span class="tok-s">f"Humanized {len(notes)} notes"</span>)
+
+<span class="tok-k">if</span> __name__ == <span class="tok-s">"__main__"</span>:
+    app.<span class="tok-f">run</span>()</code></pre>
+
+    <p>Run it:</p>
+    <pre><code>ableton-ext run my_ext.py</code></pre>
+    <pre><code><span class="tok-c">[My Tool] connected to bridge 0.0.4. 1 menu action(s) registered. Ctrl+C to stop.</span></code></pre>
+
+    <p>Now in Live, <strong>right-click a MIDI clip</strong> → you'll see <strong>Humanizer</strong>. Click it and your
+      Python function runs against that clip.</p>
+
+    <figure class="shot">
+      <img src="assets/images/context-menu.png" alt="context-menu">
+      <figcaption>Your Python function, in Live's context menu.</figcaption>
+    </figure>
+
+    <div class="warn"><strong>Keep the <code>if __name__ == "__main__":</code> guard.</strong> It's required for
+      <a href="ship.html">building a standalone <code>.ablx</code></a> later.</div>
+
+    <div class="pager">
+      <a href="install.html"><small>Previous</small>← Install</a>
+      <a class="next" href="guide.html"><small>Next</small>Building extensions →</a>
+    </div>
+    <div class="foot">Ableton Extensions Python SDK · MIT · <a href="https://github.com/XTERMINATORAPPS/ableton-python-sdk">GitHub</a></div>
+  </main>
+</div>
+</body>
+</html>

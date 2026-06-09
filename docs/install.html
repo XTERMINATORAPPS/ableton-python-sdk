@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install — Ableton Extensions Python SDK</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle">
+<header class="topbar">
+  <label for="nav-toggle" class="menu-btn">☰</label>
+  <a class="brand" href="index.html">Ableton Extensions <span>Python&nbsp;SDK</span></a>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="brand" href="index.html">Ableton Extensions <span>Python&nbsp;SDK</span></a>
+    <h4>Start</h4>
+    <a href="index.html">Overview</a>
+    <a class="active" href="install.html">Install</a>
+    <a href="quickstart.html">Quickstart</a>
+    <h4>Build</h4>
+    <a href="guide.html">Building extensions</a>
+    <a href="ship.html">Shipping a .ablx</a>
+    <h4>Reference</h4>
+    <a href="api.html">API reference</a>
+    <a href="limits.html">Honest limits</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+  </nav>
+
+  <main class="content">
+    <h1>Install</h1>
+    <p class="lede">Two pieces: the <strong>Python package</strong> (your code) and the <strong>Bridge</strong>
+      (runs inside Live). Set both up once.</p>
+
+    <div class="tip"><strong>Python is the whole toolchain.</strong> No Node, no npm, no build tools —
+      the Bridge ships prebuilt inside the package.</div>
+
+    <h2>Prerequisites</h2>
+    <table>
+      <tr><th>Need</th><th>Version</th></tr>
+      <tr><td>OS</td><td>Windows or macOS (Intel or Apple Silicon)</td></tr>
+      <tr><td>Ableton Live</td><td>12 Beta (an Extensions-capable build)</td></tr>
+      <tr><td>Python</td><td>3.10 or newer</td></tr>
+    </table>
+
+    <h2>1 · Install the package</h2>
+    <pre><code>pip install ableton-extensions</code></pre>
+    <p>This gives you the <code>ableton_extensions</code> library, the <code>ableton-ext</code> command, and
+      the prebuilt Bridge.</p>
+
+    <h2>2 · Install the Bridge into Live (once)</h2>
+    <p>The Bridge is the small extension that lets Python talk to Live. Generate it and drag it in:</p>
+    <pre><code>ableton-ext install-bridge</code></pre>
+    <pre><code><span class="tok-c">[bridge] wrote .../ableton-python-bridge.ablx</span>
+<span class="tok-c">Next: open Ableton Live -> Settings -> Extensions and drag this .ablx onto the window</span></code></pre>
+    <ol>
+      <li>Open Live → <strong>Settings → Extensions</strong>.</li>
+      <li>Drag <code>ableton-python-bridge.ablx</code> onto the window (or use <em>Choose file</em>).</li>
+      <li>It appears under <em>Installed Extensions</em>. Done — <strong>no Developer Mode needed</strong>.</li>
+    </ol>
+
+    <figure class="shot">
+      <img src="assets/images/extensions-panel.png" alt="extensions-panel">
+      <figcaption>Live · Settings · Extensions</figcaption>
+    </figure>
+
+    <h2>3 · Verify</h2>
+    <p>With Live open and the Bridge installed:</p>
+    <pre><code><span class="tok-k">python</span> -c "from ableton_extensions import connect; print(connect().song.tempo)"</code></pre>
+    <p>If it prints your Set's tempo, you're connected. Head to the <a href="quickstart.html">Quickstart</a>.</p>
+
+    <hr>
+    <h2>Building from source <span style="color:var(--fg-faint);font-weight:400">(contributors only)</span></h2>
+    <p>You only need this to modify the <strong>Bridge itself</strong>. It's the one place Node is required —
+      developers writing extensions never touch it. With Developer Mode ON:</p>
+    <pre><code><span class="tok-k">cd</span> bridge-app
+npm install
+npm start</code></pre>
+    <pre><code><span class="tok-c">[bridge] listening on ws://127.0.0.1:17890</span></code></pre>
+    <div class="tip"><strong>Stale host?</strong> If it doesn't come up, quit Live, run
+      <code>taskkill /F /IM node.exe</code>, reopen Live with Developer Mode on, and <code>npm start</code> again.</div>
+
+    <div class="pager">
+      <a href="index.html"><small>Previous</small>← Overview</a>
+      <a class="next" href="quickstart.html"><small>Next</small>Quickstart →</a>
+    </div>
+    <div class="foot">Ableton Extensions Python SDK · MIT · <a href="https://github.com/XTERMINATORAPPS/ableton-python-sdk">GitHub</a></div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ableton-extensions"
+version = "0.0.4"
+description = "Write Ableton Live extensions in Python (via the Bridge)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "XTERMINATORAPPS" }]
+keywords = ["ableton", "live", "extensions", "music", "midi"]
+dependencies = ["websocket-client>=1.7"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://www.xterminatorapps.shop"
+Repository = "https://github.com/XTERMINATORAPPS/ableton-python-sdk"
+
+[project.scripts]
+ableton-ext = "ableton_extensions.cli:main"
+
+[tool.pytest.ini_options]
+# Only the offline unit tests in tests/ are pytest targets. The root-level scripts
+# (test_all.py, modal_test.py, progress_test.py, demo.py, ...) are live integration
+# tools that connect to the Bridge at import time — never collect them.
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ableton_extensions*"]
+
+[tool.setuptools.package-data]
+ableton_extensions = ["py.typed", "_bridge/*.js", "_pyodide/*.js", "_pyodide/*.mjs", "_pyodide/pyodide/*"]

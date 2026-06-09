@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ableton Extensions Python SDK — Write Ableton Live extensions in Python</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle">
+<header class="topbar">
+  <label for="nav-toggle" class="menu-btn">☰</label>
+  <a class="brand" href="index.html">Ableton Extensions <span>Python&nbsp;SDK</span></a>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="brand" href="index.html">Ableton Extensions <span>Python&nbsp;SDK</span></a>
+    <h4>Start</h4>
+    <a class="active" href="index.html">Overview</a>
+    <a href="install.html">Install</a>
+    <a href="quickstart.html">Quickstart</a>
+    <h4>Build</h4>
+    <a href="guide.html">Building extensions</a>
+    <a href="ship.html">Shipping a .ablx</a>
+    <h4>Reference</h4>
+    <a href="api.html">API reference</a>
+    <a href="limits.html">Honest limits</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+  </nav>
+
+  <main class="content">
+    <div class="hero">
+      <span class="pill">BETA · MIT · FREE</span>
+      <h1>Write Ableton Live extensions in&nbsp;Python.</h1>
+      <p class="lede">A free, open-source Python SDK on top of Ableton's official Extensions SDK.
+        Read and write the Live Set, add right-click menu actions, show dialogs — all from Python.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="quickstart.html">Get started →</a>
+        <a class="btn ghost" href="install.html">Install</a>
+      </div>
+    </div>
+
+    <pre><code><span class="tok-k">from</span> ableton_extensions <span class="tok-k">import</span> Extension, MidiClip
+
+app = <span class="tok-f">Extension</span>(<span class="tok-s">"My Tool"</span>)
+
+<span class="tok-f">@app.context_menu</span>(<span class="tok-s">"MidiClip"</span>, <span class="tok-s">"Humanize"</span>)
+<span class="tok-k">def</span> <span class="tok-f">humanize</span>(clip: MidiClip):
+    notes = clip.notes
+    <span class="tok-k">for</span> n <span class="tok-k">in</span> notes:
+        n.velocity = <span class="tok-f">max</span>(<span class="tok-s">1</span>, n.velocity + random.randint(-<span class="tok-s">12</span>, <span class="tok-s">12</span>))
+    clip.notes = notes      <span class="tok-c"># right-click a MIDI clip in Live → "Humanize"</span>
+
+app.<span class="tok-f">run</span>()</code></pre>
+
+    <h2>What you get</h2>
+    <div class="cards">
+      <div class="card"><h3>The whole object model</h3><p>Tracks, clips, notes, scenes, devices &amp; parameters, racks, takes, cue points — 123 SDK methods, all wrapped and Pythonic.</p></div>
+      <div class="card"><h3>Right-click actions</h3><p><code>@app.context_menu</code> adds entries to Live's context menus that run your Python function.</p></div>
+      <div class="card"><h3>UI &amp; transactions</h3><p>Modal webview dialogs, progress bars, and one-undo-step transactions — straight from Python.</p></div>
+      <div class="card"><h3>Ship one file</h3><p><code>ableton-ext build</code> bundles your extension into one universal <code>.ablx</code> (WebAssembly Python inside) that installs on any OS — no Python required.</p></div>
+    </div>
+
+    <h2>How it works</h2>
+    <p>Live's Extension Host runs JavaScript, not Python. This SDK bridges that gap with a tiny
+      <strong>Bridge</strong> extension that opens a local WebSocket mirroring the SDK. Your Python code
+      connects to it and drives Live.</p>
+
+    <figure class="shot">
+      <img src="assets/images/architecture.png" alt="architecture">
+  <figcaption>The Bridge runs inside Live; your Python talks to it over localhost.</figcaption>
+    </figure>
+
+    <p>There are <strong>two ways to run</strong>:</p>
+    <table>
+      <tr><th>Mode</th><th>How</th><th>For</th></tr>
+      <tr><td><strong>Dev loop</strong></td><td><code>ableton-ext install-bridge</code> once, then <code>ableton-ext run my_ext.py</code></td><td>Writing &amp; iterating fast</td></tr>
+      <tr><td><strong>Standalone</strong></td><td><code>ableton-ext build my_ext.py</code> → a single <code>.ablx</code></td><td>Shipping to other people</td></tr>
+    </table>
+
+    <div class="note"><strong>Not affiliated with Ableton AG.</strong> This is an independent, unofficial
+      integration with Ableton Live's Extensions SDK.</div>
+
+    <div class="pager">
+      <span></span>
+      <a class="next" href="install.html"><small>Next</small>Install →</a>
+    </div>
+
+    <div class="foot">
+      Ableton Extensions Python SDK · MIT licensed · <a href="https://github.com/XTERMINATORAPPS/ableton-python-sdk">GitHub</a>
+    </div>
+  </main>
+</div>
+</body>
+</html>

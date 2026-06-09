@@ -1,0 +1,768 @@
+{
+  "source": "..\\extensions-sdk-1.0.0-beta.0\\ableton-extensions-sdk-1.0.0-beta.0\\package\\dist\\index.d.cts",
+  "methods": [
+    {
+      "method": "dataModel.getObjectIsOfClass",
+      "name": "getObjectIsOfClass",
+      "callback": false
+    },
+    {
+      "method": "dataModel.getObjectCanonicalParent",
+      "name": "getObjectCanonicalParent",
+      "callback": false
+    },
+    {
+      "method": "dataModel.getRoot",
+      "name": "getRoot",
+      "callback": false
+    },
+    {
+      "method": "dataModel.rootGetSong",
+      "name": "rootGetSong",
+      "callback": false
+    },
+    {
+      "method": "dataModel.songGetTempo",
+      "name": "songGetTempo",
+      "callback": false
+    },
+    {
+      "method": "dataModel.songSetTempo",
+      "name": "songSetTempo",
+      "callback": false
+    },
+    {
+      "method": "dataModel.songGetTracks",
+      "name": "songGetTracks",
+      "callback": false
+    },
+    {
+      "method": "dataModel.songGetReturnTracks",
+      "name": "songGetReturnTracks",
+      "callback": false
+    },
+    {
+      "method": "dataModel.songGetMainTrack",
+      "name": "songGetMainTrack",
+      "callback": false
+    },
+    {
+      "method": "dataModel.songGetGridQuantization",
+      "name": "songGetGridQuantization",
+      "callback": false
+    },
+    {
+      "method": "dataModel.songGetGridIsTriplet",
+      "name": "songGetGridIsTriplet",
+      "callback": false
+    },
+    {
+      "method": "dataModel.songGetRootNote",
+      "name": "songGetRootNote",
+      "callback": false
+    },
+    {
+      "method": "dataModel.songGetScaleName",
+      "name": "songGetScaleName",
+      "callback": false
+    },
+    {
+      "method": "dataModel.songGetScaleMode",
+      "name": "songGetScaleMode",
+      "callback": false
+    },
+    {
+      "method": "dataModel.songGetScaleIntervals",
+      "name": "songGetScaleIntervals",
+      "callback": false
+    },
+    {
+      "method": "dataModel.trackGetName",
+      "name": "trackGetName",
+      "callback": false
+    },
+    {
+      "method": "dataModel.trackSetName",
+      "name": "trackSetName",
+      "callback": false
+    },
+    {
+      "method": "dataModel.trackGetMute",
+      "name": "trackGetMute",
+      "callback": false
+    },
+    {
+      "method": "dataModel.trackSetMute",
+      "name": "trackSetMute",
+      "callback": false
+    },
+    {
+      "method": "dataModel.trackGetSolo",
+      "name": "trackGetSolo",
+      "callback": false
+    },
+    {
+      "method": "dataModel.trackSetSolo",
+      "name": "trackSetSolo",
+      "callback": false
+    },
+    {
+      "method": "dataModel.trackGetMutedViaSolo",
+      "name": "trackGetMutedViaSolo",
+      "callback": false
+    },
+    {
+      "method": "dataModel.trackGetArm",
+      "name": "trackGetArm",
+      "callback": false
+    },
+    {
+      "method": "dataModel.trackSetArm",
+      "name": "trackSetArm",
+      "callback": false
+    },
+    {
+      "method": "dataModel.trackGetGroupTrack",
+      "name": "trackGetGroupTrack",
+      "callback": false
+    },
+    {
+      "method": "dataModel.trackGetClipSlots",
+      "name": "trackGetClipSlots",
+      "callback": false
+    },
+    {
+      "method": "dataModel.trackGetTakeLanes",
+      "name": "trackGetTakeLanes",
+      "callback": false
+    },
+    {
+      "method": "dataModel.trackGetArrangementClips",
+      "name": "trackGetArrangementClips",
+      "callback": false
+    },
+    {
+      "method": "dataModel.trackGetDevices",
+      "name": "trackGetDevices",
+      "callback": false
+    },
+    {
+      "method": "dataModel.trackGetMixerDevice",
+      "name": "trackGetMixerDevice",
+      "callback": false
+    },
+    {
+      "method": "dataModel.trackCreateTakeLane",
+      "name": "trackCreateTakeLane",
+      "callback": true
+    },
+    {
+      "method": "dataModel.trackCreateMidiClip",
+      "name": "trackCreateMidiClip",
+      "callback": true
+    },
+    {
+      "method": "dataModel.trackCreateAudioClip",
+      "name": "trackCreateAudioClip",
+      "callback": true
+    },
+    {
+      "method": "dataModel.trackInsertDevice",
+      "name": "trackInsertDevice",
+      "callback": true
+    },
+    {
+      "method": "dataModel.trackDeleteDevice",
+      "name": "trackDeleteDevice",
+      "callback": true
+    },
+    {
+      "method": "dataModel.trackDuplicateDevice",
+      "name": "trackDuplicateDevice",
+      "callback": true
+    },
+    {
+      "method": "dataModel.trackDeleteClip",
+      "name": "trackDeleteClip",
+      "callback": true
+    },
+    {
+      "method": "dataModel.trackClearClipsInRange",
+      "name": "trackClearClipsInRange",
+      "callback": true
+    },
+    {
+      "method": "dataModel.clipGetName",
+      "name": "clipGetName",
+      "callback": false
+    },
+    {
+      "method": "dataModel.clipSetName",
+      "name": "clipSetName",
+      "callback": false
+    },
+    {
+      "method": "dataModel.clipGetStartTime",
+      "name": "clipGetStartTime",
+      "callback": false
+    },
+    {
+      "method": "dataModel.clipGetEndTime",
+      "name": "clipGetEndTime",
+      "callback": false
+    },
+    {
+      "method": "dataModel.clipGetStartMarker",
+      "name": "clipGetStartMarker",
+      "callback": false
+    },
+    {
+      "method": "dataModel.clipGetEndMarker",
+      "name": "clipGetEndMarker",
+      "callback": false
+    },
+    {
+      "method": "dataModel.clipGetLooping",
+      "name": "clipGetLooping",
+      "callback": false
+    },
+    {
+      "method": "dataModel.clipSetLooping",
+      "name": "clipSetLooping",
+      "callback": false
+    },
+    {
+      "method": "dataModel.clipGetLoopStart",
+      "name": "clipGetLoopStart",
+      "callback": false
+    },
+    {
+      "method": "dataModel.clipGetLoopEnd",
+      "name": "clipGetLoopEnd",
+      "callback": false
+    },
+    {
+      "method": "dataModel.clipGetColor",
+      "name": "clipGetColor",
+      "callback": false
+    },
+    {
+      "method": "dataModel.clipSetColor",
+      "name": "clipSetColor",
+      "callback": false
+    },
+    {
+      "method": "dataModel.clipGetMuted",
+      "name": "clipGetMuted",
+      "callback": false
+    },
+    {
+      "method": "dataModel.clipSetMuted",
+      "name": "clipSetMuted",
+      "callback": false
+    },
+    {
+      "method": "dataModel.midiclipGetNotes",
+      "name": "midiclipGetNotes",
+      "callback": false
+    },
+    {
+      "method": "dataModel.midiclipSetNotes",
+      "name": "midiclipSetNotes",
+      "callback": false
+    },
+    {
+      "method": "dataModel.audioclipGetFilePath",
+      "name": "audioclipGetFilePath",
+      "callback": false
+    },
+    {
+      "method": "dataModel.audioclipGetWarping",
+      "name": "audioclipGetWarping",
+      "callback": false
+    },
+    {
+      "method": "dataModel.audioclipSetWarping",
+      "name": "audioclipSetWarping",
+      "callback": false
+    },
+    {
+      "method": "dataModel.audioclipGetWarpMode",
+      "name": "audioclipGetWarpMode",
+      "callback": false
+    },
+    {
+      "method": "dataModel.audioclipSetWarpMode",
+      "name": "audioclipSetWarpMode",
+      "callback": false
+    },
+    {
+      "method": "dataModel.audioclipGetWarpMarkers",
+      "name": "audioclipGetWarpMarkers",
+      "callback": false
+    },
+    {
+      "method": "dataModel.clipslotGetClip",
+      "name": "clipslotGetClip",
+      "callback": false
+    },
+    {
+      "method": "dataModel.clipslotDeleteClip",
+      "name": "clipslotDeleteClip",
+      "callback": true
+    },
+    {
+      "method": "dataModel.clipslotCreateMidiClip",
+      "name": "clipslotCreateMidiClip",
+      "callback": true
+    },
+    {
+      "method": "dataModel.clipslotCreateAudioClip",
+      "name": "clipslotCreateAudioClip",
+      "callback": true
+    },
+    {
+      "method": "dataModel.takelaneGetClips",
+      "name": "takelaneGetClips",
+      "callback": false
+    },
+    {
+      "method": "dataModel.takelaneGetName",
+      "name": "takelaneGetName",
+      "callback": false
+    },
+    {
+      "method": "dataModel.takelaneSetName",
+      "name": "takelaneSetName",
+      "callback": false
+    },
+    {
+      "method": "dataModel.takelaneCreateMidiClip",
+      "name": "takelaneCreateMidiClip",
+      "callback": true
+    },
+    {
+      "method": "dataModel.takelaneCreateAudioClip",
+      "name": "takelaneCreateAudioClip",
+      "callback": true
+    },
+    {
+      "method": "dataModel.deviceGetName",
+      "name": "deviceGetName",
+      "callback": false
+    },
+    {
+      "method": "dataModel.deviceGetParameters",
+      "name": "deviceGetParameters",
+      "callback": false
+    },
+    {
+      "method": "dataModel.sampleGetFilePath",
+      "name": "sampleGetFilePath",
+      "callback": false
+    },
+    {
+      "method": "dataModel.simplerGetSample",
+      "name": "simplerGetSample",
+      "callback": false
+    },
+    {
+      "method": "dataModel.simplerReplaceSample",
+      "name": "simplerReplaceSample",
+      "callback": true
+    },
+    {
+      "method": "dataModel.chainGetDevices",
+      "name": "chainGetDevices",
+      "callback": false
+    },
+    {
+      "method": "dataModel.chainGetMixerDevice",
+      "name": "chainGetMixerDevice",
+      "callback": false
+    },
+    {
+      "method": "dataModel.chainInsertDevice",
+      "name": "chainInsertDevice",
+      "callback": true
+    },
+    {
+      "method": "dataModel.chainDeleteDevice",
+      "name": "chainDeleteDevice",
+      "callback": true
+    },
+    {
+      "method": "dataModel.chainDuplicateDevice",
+      "name": "chainDuplicateDevice",
+      "callback": true
+    },
+    {
+      "method": "dataModel.rackdeviceGetChains",
+      "name": "rackdeviceGetChains",
+      "callback": false
+    },
+    {
+      "method": "dataModel.rackdeviceInsertChain",
+      "name": "rackdeviceInsertChain",
+      "callback": true
+    },
+    {
+      "method": "dataModel.drumchainGetReceivingNote",
+      "name": "drumchainGetReceivingNote",
+      "callback": false
+    },
+    {
+      "method": "dataModel.drumchainSetReceivingNote",
+      "name": "drumchainSetReceivingNote",
+      "callback": false
+    },
+    {
+      "method": "dataModel.songGetScenes",
+      "name": "songGetScenes",
+      "callback": false
+    },
+    {
+      "method": "dataModel.sceneGetName",
+      "name": "sceneGetName",
+      "callback": false
+    },
+    {
+      "method": "dataModel.sceneSetName",
+      "name": "sceneSetName",
+      "callback": false
+    },
+    {
+      "method": "dataModel.sceneGetTempo",
+      "name": "sceneGetTempo",
+      "callback": false
+    },
+    {
+      "method": "dataModel.sceneGetSignatureNumerator",
+      "name": "sceneGetSignatureNumerator",
+      "callback": false
+    },
+    {
+      "method": "dataModel.sceneGetSignatureDenominator",
+      "name": "sceneGetSignatureDenominator",
+      "callback": false
+    },
+    {
+      "method": "dataModel.songGetCuePoints",
+      "name": "songGetCuePoints",
+      "callback": false
+    },
+    {
+      "method": "dataModel.songCreateScene",
+      "name": "songCreateScene",
+      "callback": true
+    },
+    {
+      "method": "dataModel.songCreateMidiTrack",
+      "name": "songCreateMidiTrack",
+      "callback": true
+    },
+    {
+      "method": "dataModel.songCreateAudioTrack",
+      "name": "songCreateAudioTrack",
+      "callback": true
+    },
+    {
+      "method": "dataModel.songDeleteTrack",
+      "name": "songDeleteTrack",
+      "callback": true
+    },
+    {
+      "method": "dataModel.songDeleteScene",
+      "name": "songDeleteScene",
+      "callback": true
+    },
+    {
+      "method": "dataModel.songDuplicateTrack",
+      "name": "songDuplicateTrack",
+      "callback": true
+    },
+    {
+      "method": "dataModel.songDuplicateScene",
+      "name": "songDuplicateScene",
+      "callback": true
+    },
+    {
+      "method": "dataModel.songCreateCuePoint",
+      "name": "songCreateCuePoint",
+      "callback": true
+    },
+    {
+      "method": "dataModel.songDeleteCuePoint",
+      "name": "songDeleteCuePoint",
+      "callback": true
+    },
+    {
+      "method": "dataModel.cuePointGetTime",
+      "name": "cuePointGetTime",
+      "callback": false
+    },
+    {
+      "method": "dataModel.cuePointGetName",
+      "name": "cuePointGetName",
+      "callback": false
+    },
+    {
+      "method": "dataModel.cuePointSetName",
+      "name": "cuePointSetName",
+      "callback": false
+    },
+    {
+      "method": "dataModel.deviceParameterGetName",
+      "name": "deviceParameterGetName",
+      "callback": false
+    },
+    {
+      "method": "dataModel.deviceParameterGetInternalMin",
+      "name": "deviceParameterGetInternalMin",
+      "callback": false
+    },
+    {
+      "method": "dataModel.deviceParameterGetInternalMax",
+      "name": "deviceParameterGetInternalMax",
+      "callback": false
+    },
+    {
+      "method": "dataModel.deviceParameterGetIsQuantized",
+      "name": "deviceParameterGetIsQuantized",
+      "callback": false
+    },
+    {
+      "method": "dataModel.deviceParameterGetDefaultValue",
+      "name": "deviceParameterGetDefaultValue",
+      "callback": false
+    },
+    {
+      "method": "dataModel.deviceParameterGetValueItems",
+      "name": "deviceParameterGetValueItems",
+      "callback": false
+    },
+    {
+      "method": "dataModel.deviceParameterGetInternalValue",
+      "name": "deviceParameterGetInternalValue",
+      "callback": true
+    },
+    {
+      "method": "dataModel.deviceParameterSetInternalValue",
+      "name": "deviceParameterSetInternalValue",
+      "callback": true
+    },
+    {
+      "method": "dataModel.mixerdeviceGetVolume",
+      "name": "mixerdeviceGetVolume",
+      "callback": false
+    },
+    {
+      "method": "dataModel.mixerdeviceGetPanning",
+      "name": "mixerdeviceGetPanning",
+      "callback": false
+    },
+    {
+      "method": "dataModel.mixerdeviceGetSends",
+      "name": "mixerdeviceGetSends",
+      "callback": false
+    },
+    {
+      "method": "dataModel.chainmixerdeviceGetVolume",
+      "name": "chainmixerdeviceGetVolume",
+      "callback": false
+    },
+    {
+      "method": "dataModel.chainmixerdeviceGetPanning",
+      "name": "chainmixerdeviceGetPanning",
+      "callback": false
+    },
+    {
+      "method": "dataModel.chainmixerdeviceGetSends",
+      "name": "chainmixerdeviceGetSends",
+      "callback": false
+    },
+    {
+      "method": "resources.renderPreFxAudio",
+      "name": "renderPreFxAudio",
+      "callback": true
+    },
+    {
+      "method": "resources.importIntoProject",
+      "name": "importIntoProject",
+      "callback": true
+    },
+    {
+      "method": "ui.registerContextMenuAction",
+      "name": "registerContextMenuAction",
+      "callback": false
+    },
+    {
+      "method": "ui.showModalDialog",
+      "name": "showModalDialog",
+      "callback": true
+    },
+    {
+      "method": "ui.showProgressDialog",
+      "name": "showProgressDialog",
+      "callback": false
+    },
+    {
+      "method": "commands.registerCommand",
+      "name": "registerCommand",
+      "callback": false
+    },
+    {
+      "method": "commands.executeCommand",
+      "name": "executeCommand",
+      "callback": false
+    }
+  ],
+  "callback_methods": [
+    "dataModel.chainDeleteDevice",
+    "dataModel.chainDuplicateDevice",
+    "dataModel.chainInsertDevice",
+    "dataModel.clipslotCreateAudioClip",
+    "dataModel.clipslotCreateMidiClip",
+    "dataModel.clipslotDeleteClip",
+    "dataModel.deviceParameterGetInternalValue",
+    "dataModel.deviceParameterSetInternalValue",
+    "dataModel.rackdeviceInsertChain",
+    "dataModel.simplerReplaceSample",
+    "dataModel.songCreateAudioTrack",
+    "dataModel.songCreateCuePoint",
+    "dataModel.songCreateMidiTrack",
+    "dataModel.songCreateScene",
+    "dataModel.songDeleteCuePoint",
+    "dataModel.songDeleteScene",
+    "dataModel.songDeleteTrack",
+    "dataModel.songDuplicateScene",
+    "dataModel.songDuplicateTrack",
+    "dataModel.takelaneCreateAudioClip",
+    "dataModel.takelaneCreateMidiClip",
+    "dataModel.trackClearClipsInRange",
+    "dataModel.trackCreateAudioClip",
+    "dataModel.trackCreateMidiClip",
+    "dataModel.trackCreateTakeLane",
+    "dataModel.trackDeleteClip",
+    "dataModel.trackDeleteDevice",
+    "dataModel.trackDuplicateDevice",
+    "dataModel.trackInsertDevice",
+    "resources.importIntoProject",
+    "resources.renderPreFxAudio",
+    "ui.showModalDialog"
+  ],
+  "classes": [
+    {
+      "name": "DataModelObjectRegistry",
+      "className": null
+    },
+    {
+      "name": "DataModelObject",
+      "className": null
+    },
+    {
+      "name": "Clip",
+      "className": null
+    },
+    {
+      "name": "AudioClip",
+      "className": "AudioClip"
+    },
+    {
+      "name": "MidiClip",
+      "className": "MidiClip"
+    },
+    {
+      "name": "ClipSlot",
+      "className": "ClipSlot"
+    },
+    {
+      "name": "DeviceParameter",
+      "className": "DeviceParameter"
+    },
+    {
+      "name": "Device",
+      "className": "TakeLane"
+    },
+    {
+      "name": "TakeLane",
+      "className": "TakeLane"
+    },
+    {
+      "name": "TrackMixer",
+      "className": "MixerDevice"
+    },
+    {
+      "name": "Track",
+      "className": null
+    },
+    {
+      "name": "AudioTrack",
+      "className": "AudioTrack"
+    },
+    {
+      "name": "CuePoint",
+      "className": "CuePoint"
+    },
+    {
+      "name": "MidiTrack",
+      "className": "MidiTrack"
+    },
+    {
+      "name": "Scene",
+      "className": "Scene"
+    },
+    {
+      "name": "Song",
+      "className": "Song"
+    },
+    {
+      "name": "Application",
+      "className": "Application"
+    },
+    {
+      "name": "Commands",
+      "className": null
+    },
+    {
+      "name": "Environment",
+      "className": null
+    },
+    {
+      "name": "Resources",
+      "className": null
+    },
+    {
+      "name": "Ui",
+      "className": null
+    },
+    {
+      "name": "ChainMixer",
+      "className": "ChainMixerDevice"
+    },
+    {
+      "name": "Chain",
+      "className": null
+    },
+    {
+      "name": "DrumChain",
+      "className": "DrumChain"
+    },
+    {
+      "name": "RackDevice",
+      "className": null
+    },
+    {
+      "name": "DrumRack",
+      "className": "DrumRackDevice"
+    },
+    {
+      "name": "Sample",
+      "className": "Sample"
+    },
+    {
+      "name": "Simpler",
+      "className": "Simpler"
+    }
+  ]
+}

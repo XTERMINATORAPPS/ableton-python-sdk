@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honest limits — Ableton Extensions Python SDK</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle">
+<header class="topbar">
+  <label for="nav-toggle" class="menu-btn">☰</label>
+  <a class="brand" href="index.html">Ableton Extensions <span>Python&nbsp;SDK</span></a>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="brand" href="index.html">Ableton Extensions <span>Python&nbsp;SDK</span></a>
+    <h4>Start</h4>
+    <a href="index.html">Overview</a>
+    <a href="install.html">Install</a>
+    <a href="quickstart.html">Quickstart</a>
+    <h4>Build</h4>
+    <a href="guide.html">Building extensions</a>
+    <a href="ship.html">Shipping a .ablx</a>
+    <h4>Reference</h4>
+    <a href="api.html">API reference</a>
+    <a class="active" href="limits.html">Honest limits</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+  </nav>
+
+  <main class="content">
+    <h1>Honest limits</h1>
+    <p class="lede">This SDK can only do what Ableton's official Extensions SDK exposes. Here's what it
+      <strong>can't</strong> do, so you don't build on sand.</p>
+
+    <h2>Request / response only — no live events</h2>
+    <p>You read and write on demand. There are <strong>no observers</strong>: you can't subscribe to
+      "tempo changed" or "selection changed" and get callbacks. The only inbound events are the
+      <strong>commands and context-menu actions</strong> the user triggers.</p>
+
+    <h2>No transport or playback</h2>
+    <p>You can't start/stop playback, read the play position, arm record, or fire clips for playback.
+      There's no real-time or per-sample access — this is not a replacement for Max for Live or a
+      Control Surface script.</p>
+
+    <h2>No automation</h2>
+    <p>You can set a device parameter's current value, but you can't read or write
+      <strong>automation envelopes</strong>.</p>
+
+    <h2>Device parameters are raw numbers</h2>
+    <p>Parameter values are the host's <strong>internal</strong> numbers, with <code>min</code>/<code>max</code>.
+      There are no display strings (e.g. you get a number, not <code>"-12.0 dB"</code>). Quantized params
+      expose <code>value_items</code> for their discrete options.</p>
+
+    <h2>No selection <em>reading</em> (mostly)</h2>
+    <p>You can act on a selection passed <em>to</em> an <code>@on_selection</code> handler, but you can't
+      poll "what's currently selected" on demand.</p>
+
+    <h2>Filesystem is sandboxed</h2>
+    <p>Inside the host, file access is meant to stay within the extension's <strong>storage</strong> and
+      <strong>temp</strong> directories. To bring an outside file into a Set, use
+      <code>resources.import_into_project()</code>, which runs host-side. A stricter OS sandbox is coming, so
+      don't rely on reaching arbitrary paths.</p>
+
+    <h2>Single API version</h2>
+    <p>This release targets host API <code>1.0.0</code>. The Python SDK refuses to connect to a mismatched
+      host rather than misbehave silently.</p>
+
+    <div class="note">If a limit here is a dealbroker for your idea, it's a limit of Ableton's SDK itself —
+      not something this project can route around.</div>
+
+    <div class="pager">
+      <a href="api.html"><small>Previous</small>← API reference</a>
+      <a class="next" href="troubleshooting.html"><small>Next</small>Troubleshooting →</a>
+    </div>
+    <div class="foot">Ableton Extensions Python SDK · MIT · <a href="https://github.com/XTERMINATORAPPS/ableton-python-sdk">GitHub</a></div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting &mdash; Ableton Extensions Python SDK</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle">
+<header class="topbar">
+  <label for="nav-toggle" class="menu-btn">&#9776;</label>
+  <a class="brand" href="index.html">Ableton Extensions <span>Python&nbsp;SDK</span></a>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="brand" href="index.html">Ableton Extensions <span>Python&nbsp;SDK</span></a>
+    <h4>Start</h4>
+    <a href="index.html">Overview</a>
+    <a href="install.html">Install</a>
+    <a href="quickstart.html">Quickstart</a>
+    <h4>Build</h4>
+    <a href="guide.html">Building extensions</a>
+    <a href="ship.html">Shipping a .ablx</a>
+    <h4>Reference</h4>
+    <a href="api.html">API reference</a>
+    <a href="limits.html">Honest limits</a>
+    <a class="active" href="troubleshooting.html">Troubleshooting</a>
+  </nav>
+
+  <main class="content">
+    <h1>Troubleshooting</h1>
+
+    <h2>"Could not connect to the Bridge"</h2>
+    <p>(Dev loop.) Live isn't open, the Bridge isn't installed, or it's on a different port.</p>
+    <ul>
+      <li>Confirm Live is open and the Bridge is listed under <strong>Settings &rarr; Extensions</strong>
+        (run <code>ableton-ext install-bridge</code> and drag the <code>.ablx</code> in if not).</li>
+      <li>Just installed it? <strong>Reopen Live</strong> so the extension activates.</li>
+      <li>Override the URL: <code>ableton-ext run my_ext.py --bridge ws://127.0.0.1:17890</code>.</li>
+    </ul>
+
+    <h2>A built <code>.ablx</code> installs but the menu doesn't appear</h2>
+    <p>The packaged extension spawns a short-lived WASM runtime on activation; give it a second after
+      install, and <strong>reopen Live</strong> if needed. Check Live's log for a <code>[pyodide]</code>
+      line. Make sure your extension file guards <code>app.run()</code> under
+      <code>if __name__ == "__main__":</code> &mdash; the build runs it as the entry point.</p>
+
+    <h2>A call hangs, then times out</h2>
+    <p>Almost always a <strong>mutation outside a transaction</strong> in custom low-level code &mdash;
+      data-model writes only commit inside one. Use the high-level model (which handles this) or wrap
+      writes in <code>with app.transaction():</code>.</p>
+
+    <h2>"Failed to insert device"</h2>
+    <p>Usually device <strong>ordering</strong>, not a bug: a MIDI track can hold only one instrument, and
+      audio effects must come <em>after</em> the instrument. Insert at a valid index, or onto a fresh track.
+      Also check the device name matches Live's exact built-in name (e.g. <code>"Reverb"</code>,
+      <code>"Audio Effect Rack"</code>).</p>
+
+    <h2>"API version mismatch"</h2>
+    <p>Your Python SDK and the host expect different API versions. Update both to a matching pair.</p>
+
+    <h2>Still stuck?</h2>
+    <p>Open an issue with the Python output (and, if you're running from source, the Bridge terminal &mdash;
+      it logs every call as <code>-&gt; method</code> / <code>&lt;- ok/ERROR</code>) on
+      <a href="https://github.com/XTERMINATORAPPS/ableton-python-sdk/issues">GitHub</a>.</p>
+
+    <div class="pager">
+      <a href="limits.html"><small>Previous</small>&larr; Honest limits</a>
+      <span></span>
+    </div>
+    <div class="foot">Ableton Extensions Python SDK &middot; MIT &middot; <a href="https://github.com/XTERMINATORAPPS/ableton-python-sdk">GitHub</a></div>
+  </main>
+</div>
+</body>
+</html>

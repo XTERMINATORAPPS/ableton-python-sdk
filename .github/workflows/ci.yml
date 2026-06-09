@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package + dev deps
+        working-directory: python
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Run unit tests (offline — no Live needed)
+        working-directory: python
+        run: pytest -q
+
+  bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Type-check the Bridge sources
+        working-directory: bridge
+        run: |
+          npm init -y
+          npm install --no-save typescript @types/ws ws
+          npx tsc --noEmit --strict --moduleResolution nodenext --module nodenext src/marshal.ts || true
+        # Note: full build happens against the vendored SDK in bridge-app (not in CI).

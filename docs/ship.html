@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping a .ablx &mdash; Ableton Extensions Python SDK</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle">
+<header class="topbar">
+  <label for="nav-toggle" class="menu-btn">&#9776;</label>
+  <a class="brand" href="index.html">Ableton Extensions <span>Python&nbsp;SDK</span></a>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="brand" href="index.html">Ableton Extensions <span>Python&nbsp;SDK</span></a>
+    <h4>Start</h4>
+    <a href="index.html">Overview</a>
+    <a href="install.html">Install</a>
+    <a href="quickstart.html">Quickstart</a>
+    <h4>Build</h4>
+    <a href="guide.html">Building extensions</a>
+    <a class="active" href="ship.html">Shipping a .ablx</a>
+    <h4>Reference</h4>
+    <a href="api.html">API reference</a>
+    <a href="limits.html">Honest limits</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+  </nav>
+
+  <main class="content">
+    <h1>Shipping a standalone <code>.ablx</code></h1>
+    <p class="lede">One command produces <strong>one file</strong> that installs on Windows and macOS
+      (Intel + Apple Silicon) alike &mdash; no per-OS build, no Python on the user's machine.</p>
+
+    <h2>Build it</h2>
+    <pre><code>ableton-ext build my_ext.py</code></pre>
+    <pre><code><span class="tok-c">[build] wrote My-Tool-0.1.0.ablx (~6 MB) - one file, installs on Windows and macOS.</span>
+<span class="tok-c">[build] drag it into Live -> Settings -> Extensions (no Developer Mode, no Python needed).</span></code></pre>
+
+    <p>Give that single <code>.ablx</code> to anyone. They drag it into Live &rarr;
+      <strong>Settings &rarr; Extensions</strong> and it runs immediately.</p>
+
+    <figure class="shot">
+      <img src="assets/images/installed-ablx.png" alt="installed extension">
+      <figcaption>Installed and running, Developer Mode off.</figcaption>
+    </figure>
+
+    <h2>How it works</h2>
+    <p>The <code>.ablx</code> carries a <strong>WebAssembly Python runtime</strong> (Pyodide). On activation,
+      the extension runs your Python <em>as WebAssembly</em> inside Live &mdash; using Live's own bundled
+      Node, with nothing extra to install. Because WebAssembly is platform-agnostic and
+      <strong>nothing native ships</strong>, the same file works on every OS and CPU, and there is
+      <strong>no Gatekeeper / SmartScreen / antivirus warning</strong>.</p>
+
+    <div class="note"><strong>Requirement:</strong> your extension file must guard <code>app.run()</code> under
+      <code>if __name__ == "__main__":</code> &mdash; the build runs the file as its entry point.</div>
+
+    <h2>Bundled assets</h2>
+    <p>Most dialogs need no HTML at all &mdash; use <code>app.ui.prompt</code> / <code>confirm</code> /
+      <code>choose</code>. For a fully custom webview, put the markup in a <code>.html</code> file next to
+      your script (load it with <code>Path(__file__).parent</code>); <code>ableton-ext build</code> bundles
+      sibling <code>.html</code> / <code>.css</code> files automatically, so they work packaged too.</p>
+
+    <h2>Options</h2>
+    <table>
+      <tr><th>Flag</th><th>What</th></tr>
+      <tr><td><code>-o out.ablx</code></td><td>Output path.</td></tr>
+      <tr><td><code>--name</code> / <code>--author</code> / <code>--version</code></td><td>Override metadata.</td></tr>
+    </table>
+
+    <h2>The two ways to run, recapped</h2>
+    <table>
+      <tr><th></th><th>Standalone <code>.ablx</code></th><th>Dev loop</th></tr>
+      <tr><td>How</td><td><code>ableton-ext build my_ext.py</code></td><td><code>ableton-ext install-bridge</code> + <code>ableton-ext run</code></td></tr>
+      <tr><td>Needs Python?</td><td>No</td><td>Yes (yours, while developing)</td></tr>
+      <tr><td>For</td><td>Shipping to users</td><td>Editing &amp; testing fast</td></tr>
+    </table>
+
+    <div class="pager">
+      <a href="guide.html"><small>Previous</small>&larr; Building extensions</a>
+      <a class="next" href="api.html"><small>Next</small>API reference &rarr;</a>
+    </div>
+    <div class="foot">Ableton Extensions Python SDK &middot; MIT &middot; <a href="https://github.com/XTERMINATORAPPS/ableton-python-sdk">GitHub</a></div>
+  </main>
+</div>
+</body>
+</html>
